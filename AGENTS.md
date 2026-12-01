@@ -13,7 +13,7 @@
 - 协议正文 → `references/schema.md`（四实体契约）、`references/stoploss.md`（止损程序）
 - 宿主读到的技能说明 → `SKILL.md`
 - 对外介绍与安装 → `README.md`
-- 人类的理解与审计面（验收指南 + 治理审计工件）→ `docs/`
+- 人类的理解与审计面（工作原理 + 验收指南 + 治理审计工件）→ `docs/`
 - **本文件 = 维护者手册**（怎么改、怎么验、怎么发）
 
 ## 1. 判据从哪跑
@@ -71,7 +71,7 @@ node scripts/run-tests.mjs
 | `references/stoploss.md` | 止损冻结 / 恢复程序 | 本仓 |
 | `references/hook-wiring*.json` | 接线片段的权威形态 | 本仓 |
 | `references/components.md` / `entry-fields.md` / `examples.md` | 逐脚本手册 / Entry 可选键字段表 / 绑定与取号示例（乙层） | 本仓 |
-| `docs/` | 人类的理解与审计面（验收指南 + 治理审计工件；仅 GitHub 通道，npm 分发面不含） | 本仓 |
+| `docs/` | 人类的理解与审计面（工作原理 + 验收指南 + 治理审计工件；仅 GitHub 通道，npm 分发面不含） | 本仓 |
 | `scripts/validate.mjs` | 校验器 CLI（条目 / 配置 / 注册表 / 绑定） | 本仓 |
 | `scripts/init.mjs` | 接入脚手架（派生实例配置 + 落实目录分层 + 落项目侧薄壳） | 本仓 |
 | `scripts/install-project.mjs` | **一条命令接入一个项目**（配置 + 薄壳 + 指针 + 钩子 + gitignore + 清单） | 本仓 |
