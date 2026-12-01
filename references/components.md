@@ -60,8 +60,7 @@
 
 ## 8. hook-install.mjs —— 接线片段应用与 --doctor 体检
 
-- 入口命令：`node hook-install.mjs`（只吐片段零写盘）/ `--apply --project-dir <仓>`（只增缺失条目）/ `--doctor`（体检）。
-- 片段形态、体检判据、体检查不出的盲区、修正史（票 09/10）→ **全部在 references/hook-wiring.md 的「hook-install.mjs」节**（单一归宿，此处不复制）。
+- 入口三形态（只吐片段零写盘 / `--apply` 只增缺失条目 / `--doctor` 体检）、体检判据全集（静态坑表 + 插件专有变量误用 + 脚本存在性）、体检查不出的盲区、修正史（票 09/10）→ **全部在 references/hook-wiring.md**（「hook-install.mjs」节 + 其上方的「2026-10-18 补」体检判据手册；单一归宿，此处不复制）。
 
 ## 9. install-project.mjs —— 一条命令接入一个项目
 
@@ -176,7 +175,7 @@
 - install-project.test.mjs：一条命令接入的端到端（含 .gitignore 幂等追加、清单不变形）。
 - onboarding.test.mjs：**跨项目接入的端到端验收**——临时项目自己 git init → init --apply → 并入接线片段 → validate --all → 注册表 → 从项目目录调判据入口 → hook-install --doctor，五个环节各配一条破坏断言（移走仓根配置 / kill_switch 写成字符串 / 注册表塞非法守卫 / enabled=false / 脚本换成不存在的文件），外加「全程不引用本仓」「不改本机 git exclude 文件」「项目里不出现判据副本」三条零耦合断言。
 - project-shell.test.mjs：项目侧薄壳（doctor/指针识别，临时目录演练）。
-- collect-logs.test.mjs：信号采集（只采计数元数据、不采条目正文）。
+- collect-logs.test.mjs：信号采集（默认含事件/审计/守卫态正文，manifest.content_included 断言；条目正文永不采）。
 - next-id.test.mjs：条目取号分配器（claim/探测双模式）。
 
 ### 治理与自检
@@ -189,3 +188,9 @@
 - timing-view.test.mjs：计时视图（职责详见文件头注释）。
 - log.test.mjs / lib/：诊断日志解析与 tests/lib 支撑（coupling-scan 等）。
 - fixtures/：扫描/非法配置/注入/注入排序/接线/事件捕获/蒸馏/批准落盘/生命周期/对账/接入场景等夹具目录。
+
+## 22. 未单列节的小件（指针节）
+
+- `scripts/next-id.sh`：条目取号分配器——判据、形态与坑的权威 = schema.md §1.3.1，命令示例 = examples.md。
+- `scripts/check-release.mjs`：发版断言（tag == version + 打包面逐字节）——行为权威 = 其文件头注释 + tests/check-release.test.mjs。
+- `scripts/lib/atomic-file.mjs` 等内部支撑件：以各自文件头注释为权威（本手册只收录有跨脚本行为语义的件）。

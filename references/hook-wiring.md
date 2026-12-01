@@ -146,7 +146,10 @@ node capture.mjs --source tool --kind tool_error --text - --no-block \
 
 ## hook-install.mjs —— 片段应用工具与体检器（票 09/10）
 
-上面的静态坑表与探针手册是 `--doctor` 的判据来源；工具本身的形态：
+`--doctor` 的判据全集 = 上方「四个静态坑」表（`hooks.enabled` 未置 true / 事件名不在七个之内 /
+字段与 `type` 错配 / timeout 单位错）**＋ 插件专有变量误用 ＋ 脚本存在性**——
+后两项是静态坑表成文（2026-10-18）之后补入的判据，故不在表内，在此点名补全。
+工具本身的形态：
 
 - `node hook-install.mjs` **只吐片段零写盘**；`--apply --project-dir <仓>` **只增缺失条目**（同层已有条目一律不动）。
 - 片段仍是权威：`tests/hook.test.mjs` / `hook-install.test.mjs` 直接读并执行 `hook-wiring*.json` 的 argv 验收。

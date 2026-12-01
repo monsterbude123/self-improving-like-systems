@@ -37,7 +37,7 @@ node_modules/
 .v2c/
 .video_agent/
 .screenshots/
-out/
+/out/
 
 # ZCode 会话存档与计划工件（提示词记录 / 会话级 plan，属个人会话数据，公开仓绝不能收）。
 # 细粒度到子目录：.zcode/ 的其他位置留给将来可能入库的项目级配置。

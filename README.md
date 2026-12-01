@@ -190,6 +190,7 @@ npm run si:gate        # 门禁（可挂 pre-commit）
 | `references/schema.md` | 四实体契约全文 |
 | `references/stoploss.md` | 止损冻结 / 恢复程序 |
 | `references/hook-wiring*.json` | 接线片段的权威形态（`<SKILL_DIR>` 占位符） |
+| `references/components.md` / `entry-fields.md` / `examples.md` | 逐脚本手册 / Entry 可选键字段表 / 绑定与取号示例（乙层） |
 | `scripts/validate.mjs` | 校验器 CLI（条目 / 配置 / 注册表 / 绑定） |
 | `scripts/init.mjs` | 接入脚手架：派生实例配置 + 落实目录分层 + 落项目侧薄壳 |
 | `scripts/install-project.mjs` | **一条命令接入一个项目**（配置 + 薄壳 + 指针 + 钩子 + gitignore + 清单） |

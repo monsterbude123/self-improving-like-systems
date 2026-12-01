@@ -29,7 +29,7 @@ description: 通用经验/自进化系统技能 —— 四实体契约（Entry/E
 - 注入排序键全平即降级零注入——宁可零注入也不注常量噪音；SessionStart 无 prompt 时零噪音优先。
 - user-correction 规范文本必须 ASCII（中文会被归一化抹空，六类信号塌成同一 fingerprint）；注入块上限 900 字（该事件每轮追加不覆盖，宁可截断不可刷屏）；钩子一律 fail-open exit 0（绝不搞失败会话）。
 - 蒸馏全程无写正式区的代码路径；`approve --reject` 零变更；生命周期 `verify` 证据不足/事实损坏 exit 1（不 fail-open）。
-- 每脚本 CLI 形态、行为细节、坑与出处 → references/components.md（调脚本/排查行为/改判据之前先读对应节）。
+- 各脚本 CLI 形态、行为细节、坑与出处 → references/components.md 对应节（调脚本 / 排查行为 / 改判据之前先读；next-id.sh 例外：判据在 schema.md §1.3.1）。
 
 ## 目录索引（一行职责；细节去向见括号）
 
@@ -42,33 +42,34 @@ description: 通用经验/自进化系统技能 —— 四实体契约（Entry/E
 | `references/components.md` | **逐脚本组件手册**：CLI 形态、行为细节、坑与出处（乙层手记，含日期/票号）——用哪个脚本前读对应节 |
 | `references/entry-fields.md` | Entry 可选键（检索元数据）字段表——定义/校验可选键时读 |
 | `references/examples.md` | 守卫绑定示例（示例，随项目替换） |
-| `scripts/validate.mjs` | 校验器 CLI：`<file...>` / `--all [<dir>]`；导出 validateEntry/validateConfig/validateRegistryEntry/validateGuardBinding/extractFrontmatter 供复用（绑定门禁也 import，判据禁写第二版） |
-| `scripts/inject.mjs` | 注入引擎 CLI：scope 过滤 + 排序 + top_k 封顶 + 预算降级，块内含出处与命中计数；另导出 loadContext/runInject/flushAudit/failOpen 供接线层复用——**过滤与渲染只此一份** |
-| `scripts/hook-session-start.mjs` | SessionStart 预加载（接线层）：域取 `--scopes` > `config.hook.default_scopes` > 空；超预算降级；任何异常 fail-open exit 0 |
+| `scripts/validate.mjs` | 校验器 CLI：条目/配置/注册表/绑定（导出面与「判据禁写第二版」纪律 → components.md 第 1 节） |
+| `scripts/inject.mjs` | 注入引擎 CLI：scope 过滤 + 排序 + 预算降级（导出复用面与「过滤与渲染只此一份」→ components.md 第 2 节） |
+| `scripts/hook-session-start.mjs` | SessionStart 预加载（接线层；域取值与降级矩阵 → components.md 第 3 节与 hook-wiring.md） |
 | `scripts/hook-user-correction.mjs` | 用户纠正信号捕获（UserPromptSubmit 接线层）：六类口头禅 → capture --source hook --kind manual，命中把存量条目并进 additionalContext |
 | `scripts/capture.mjs` | 错误事件捕获：写 events 目录按日分片 JSONL；fingerprint 同指纹累加 count；命中时 stdout 吐注入块（复用 inject 渲染） |
 | `scripts/distill.mjs` | 蒸馏提案器：事件库聚成失效模式簇，每簇一份 Entry 草案落 proposals 目录；stdout 恒空可挂钩子 |
 | `scripts/init.mjs` | 接入第一步：从模板派生实例配置 + 空注册表 + 落目录分层 + 项目侧薄壳（不带 `--apply` 是演练零写盘） |
 | `scripts/install-project.mjs` | 一条命令接入：init + 接线 + gitignore + 清单脚本一次做完（只增不覆盖） |
 | `scripts/hook-install.mjs` | 接线片段应用 + `--doctor` 体检（片段与体检形态的权威 → references/hook-wiring.md） |
-| `scripts/collect-logs.mjs` | 运行期信号采集到用户目录（只采计数与元数据不采条目正文；项目侧产信号、协议层维护 agent 消费） |
+| `scripts/collect-logs.mjs` | 运行期信号采集到用户目录（**默认采事件/审计/守卫态全文**，`--no-content` 才只采计数与元数据；条目正文永不外传；项目侧产信号、协议层维护 agent 消费） |
 | `scripts/approve.mjs` | 批准落盘 CLI：草案过 validateEntry → 落 entries + registry 三键 + 生成守卫骨架；`--reject` 零变更 |
 | `scripts/run-guard.mjs` | 守卫派发器：按条目 command 直调守卫（0 放行/2 阻断/其他异常 fail-open）；shadow 裁决自动升级 blocking；probe 命中不作退役证据 |
-| `scripts/verify.mjs` | 生命周期收口：`--sweep`（只计 wild 回写条目）/ `--retire`（六条件证据齐才退役）/ `--restore`（字节级可逆） |
+| `scripts/verify.mjs` | 生命周期收口：`--sweep` / `--retire` / `--restore`（证据不足 exit 1 不 fail-open；退役六条件全文 → components.md 第 15 节） |
 | `scripts/trace.mjs` | 运维验收与止损对账（只读）：再生条目 → 关联事件 → 守卫登记 → 守卫运行 → 拦截 → 回写的六拍时间线，每拍带文件:行号引用 |
-| `scripts/log-query.mjs` | 诊断日志只读查询面：`--stats` / `--trace` / `--cycle` / `--errors`；不读审计与事件账（归 trace.mjs） |
-| `scripts/run-tests.mjs` | 全套判据唯一入口（glob 展开 + TAP 透传；子进程剥 NODE_TEST_CONTEXT 防静默跳过） |
+| `scripts/log-query.mjs` | 诊断日志只读查询面（四子命令与数据源边界 → components.md 第 19 节） |
+| `scripts/run-tests.mjs` | 全套判据唯一入口（按 import.meta.url 定位 tests/；NODE_TEST_CONTEXT 剥离等坑 → components.md 第 17 节） |
 | `scripts/check-release.mjs` | 发版断言：tag == version + 打包面逐字节一致（prepublishOnly 自动跑） |
 | `scripts/migrate-legacy.mjs` / `scripts/install-layer.mjs` / `scripts/index-gen.mjs` / `scripts/hook-tool-events.mjs` | 存量迁移 / 层安装 / 索引再生 / 工具事件记录（细节 → components.md 第 20 节） |
 | `scripts/lib/yaml-lite.mjs` / `scripts/lib/layer-resolve.mjs` / `scripts/lib/layer-gate.mjs` / `scripts/lib/atomic-file.mjs` / `scripts/lib/log.mjs` | 内部支撑：YAML 双后端 / 层定位与门禁单一权威 / 原子写 / 诊断日志 |
 | `scripts/project-side/self-improving.mjs` | 项目侧薄壳（init/install 原样复制进项目）：doctor / install / self-test / gate / collect-logs；宿主钩子的入口 |
 | `scripts/config.example.yaml` / `registry.example.yaml` | 全键示例配置 / 空表模板（实例由 init 派生，不要手抄） |
+| `scripts/next-id.sh` | 条目取号分配器（判据与形态的权威 = schema.md §1.3.1；命令示例 = examples.md） |
 | `bin/self-improving.mjs` | npm 纯分发器：只把子命令转发到既有 scripts/*.mjs，零业务逻辑 |
 | `tests/` | 全套 `*.test.mjs` 套件（node:test 零框架依赖，含破坏测试）+ fixtures；套件地图见 components.md tests 节 |
 
 ## Quality Checklist（改完自检）
 
 - 归宿唯一：新增的每条规则/判据只有一个权威位置，其余出现都是指针？
-- 体积达标：本文件正文 ≤150 行、每个 references/*.md ≤300 行；超限就骨架化（细节下沉 + 原位一行指针），规则一条不丢？
+- 体积达标：本文件正文 ≤150 行、references/*.md ≤300 行（schema.md 契约权威但书 ≤450）——机器守卫在 self-description.test.mjs 的体积阶梯组，超限当场变红；超限处理 = 骨架化（细节下沉 + 原位一行指针），规则一条不丢？
 - 判据可执行：新规则能变红吗（破坏测试双向验红：去修复变红、换名也变红）？
 - 事实同步：改了 scripts/ 或 tests/ 之后，本文件对应行与 references/components.md 对应节回改了吗？

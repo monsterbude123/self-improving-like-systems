@@ -69,6 +69,7 @@ node scripts/run-tests.mjs
 | `references/schema.md` | 四实体契约全文 | 本仓 |
 | `references/stoploss.md` | 止损冻结 / 恢复程序 | 本仓 |
 | `references/hook-wiring*.json` | 接线片段的权威形态 | 本仓 |
+| `references/components.md` / `entry-fields.md` / `examples.md` | 逐脚本手册 / Entry 可选键字段表 / 绑定与取号示例（乙层） | 本仓 |
 | `scripts/validate.mjs` | 校验器 CLI（条目 / 配置 / 注册表 / 绑定） | 本仓 |
 | `scripts/init.mjs` | 接入脚手架（派生实例配置 + 落实目录分层 + 落项目侧薄壳） | 本仓 |
 | `scripts/install-project.mjs` | **一条命令接入一个项目**（配置 + 薄壳 + 指针 + 钩子 + gitignore + 清单） | 本仓 |
@@ -101,12 +102,18 @@ npx self-improving-like-systems install --project-dir . --apply
 
 | 通道 | 装到哪 | 用途 | 怎么更新 |
 |---|---|---|---|
-| **GitHub clone** | `~/.agents/skills/self-improving-like-systems` | 宿主技能发现（宿主按 `~/.agents/skills/<name>/` 发现技能） | `git pull` |
+| **GitHub clone** | `~/.agents/skills/self-improving-like-systems` | 宿主技能发现 + 接入项目**运行期的层候选之一**（layer-resolve 候选顺序：env 显式 → 本 clone → npm → 本仓） | `git pull` |
 | **npm / npx** | npm 全局目录 / 临时目录 | 免安装试用、按项目调用 | `npm i -g`（**无 git 历史**） |
+
+**层的「生效」绑定在具体项目**：实例配置 + 项目侧薄壳 + 宿主钩子（§3 的一条命令接入），
+本表只管协议仓自身怎么分发；项目运行期从哪找层 = `scripts/lib/layer-resolve.mjs` 的候选顺序
+（细节见 references/components.md 第 10 节）；全局经验信号由 `collect-logs` 采到用户目录
+`~/.agents/self-improving-like-systems/collect/<项目>/`，协议层的维护 agent 在那里消费。
 
 - GitHub 仓库地址：<https://github.com/monsterbude123/self-improving-like-systems>
 - npm 包名：`self-improving-like-systems`
-  （`npx self-improving-like-systems init --project-dir .` 即可在项目里铺一份最小可用实例）
+  （`npx self-improving-like-systems init --project-dir . --apply` 才真正落盘铺实例；
+  不带 `--apply` 是零写盘演练）
 
 **两条通道不共存**：同一台机器上 `~/.agents/skills/self-improving-like-systems`
 只能是其中一种。npm 副本**没有 git 历史**，**不要 `git pull`**。
@@ -132,9 +139,11 @@ npm 包**从 git tag 发布**，GitHub 与 npm **同 tag 发布 ⇒ 同一份内
 
 ```bash
 node scripts/run-tests.mjs        # 全量判据，cwd 无关
-node --test tests/self-description.test.mjs   # 本文件的关键事实有没有被删掉
+node --test tests/self-description.test.mjs   # 两份根文档的关键事实有没有被删掉
 ```
 
-第二条守的是**本文件自身**：把上面的判据入口命令、GitHub 地址、npm 包名、
-零耦合禁令、发版流程任意一条删掉或换个名字，它当场变红 ——
+守卫覆盖**两份根文档**：本文件的维护事实（判据入口命令、GitHub 地址、npm 包名、
+零耦合禁令、发版流程）与 SKILL.md 的宿主事实（判据入口、Constraints 节、领域铁律、
+组件手册指针、触发词承重墙、一键接入），另有分发面体积阶梯与 scripts 索引完备性 ——
+任意一条删掉或换个名字，它当场变红 ——
 「维护者手册」不会因为一次顺手编辑而悄悄失效。
