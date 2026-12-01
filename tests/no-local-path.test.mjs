@@ -26,12 +26,13 @@ const ROOT = path.resolve(HERE, '..')
 
 /**
  * 扫描面：根级文档（含 `AGENTS.md` —— 2026-10-21 起它是接盘者打开的第一个文件，
- * 同样写给「别人」，同样不许泄露某台机器的盘符）+ references/ 与 scripts/ 下的文档、配置与脚本。
+ * 同样写给「别人」，同样不许泄露某台机器的盘符）+ references/、docs/ 与 scripts/ 下的文档、配置与脚本
+ * （docs/ 是 2026-12-01 落地的人类理解与审计面，同属分发面，落地当天即收编进本守卫）。
  * tests/ 不在其中。
  */
 const SCAN_EXT = new Set(['.md', '.json', '.yaml', '.yml', '.mjs'])
 const ROOT_DOCS = ['README.md', 'SKILL.md', 'AGENTS.md', 'package.json']
-const SCAN_DIRS = ['references', 'scripts', 'bin']
+const SCAN_DIRS = ['references', 'docs', 'scripts', 'bin']
 
 /**
  * 机器本地绝对路径的两种常见形态。
