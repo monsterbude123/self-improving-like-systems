@@ -40,7 +40,7 @@ description: 通用经验/自进化系统技能 —— 四实体契约（Entry/E
 | `references/agent-self-discipline.md` | 主代理自约束面（授权衰减/可逆动作不问/收尾不外流决策/已决事实台账，规程型） |
 | `references/hook-wiring.md` + `hook-wiring{,-distill,-capture}.json` | 宿主钩子接线片段的权威形态（测试直接执行 JSON 验收；片段内容禁抄第二份） |
 | `references/components.md` | **逐脚本组件手册**：CLI 形态、行为细节、坑与出处（乙层手记，含日期/票号）——用哪个脚本前读对应节 |
-| `docs/` | 人类读者的理解与审计面（工作原理 how-it-works.md + 验收指南 + 治理审计工件；仅 GitHub 通道，npm 分发面不含） |
+| `docs/` | 人类读者的理解与审计面（工作原理 / 使用 / 数据 / 生命周期 / 实体导览 / 验收 / 治理工件，导航见 docs/README.md；仅 GitHub 通道，npm 分发面不含） |
 | `references/entry-fields.md` | Entry 可选键（检索元数据）字段表——定义/校验可选键时读 |
 | `references/examples.md` | 守卫绑定示例（示例，随项目替换） |
 | `scripts/validate.mjs` | 校验器 CLI：条目/配置/注册表/绑定（导出面与「判据禁写第二版」纪律 → components.md 第 1 节） |
